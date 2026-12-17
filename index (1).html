@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Las Lomas · Pizzas en Cartagena</title>
+<meta name="description" content="Pizzeria Las Lomas, en la calle Guayaquil (Cartagena, Murcia). Pizzas para comer en el local o para llevar. Llámanos al 968 51 11 87.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tomate:#D0312D; --tomate-oscuro:#A3231F; --albahaca:#14532D;
+  --harina:#FFFFFF; --masa:#F6E7C8; --tinta:#2A1F1A;
+  --display:"Bowlby One","Arial Black",Impact,sans-serif;
+  --texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);color:var(--tinta);background:var(--harina);line-height:1.6;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--albahaca);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+/* Cabecera y portada */
+.hero{background:var(--tomate);color:var(--harina);padding:1.25rem 0 4.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,var(--masa) 0 46%,var(--tomate-oscuro) 46% 52%,transparent 52%);opacity:.9}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:4rem;font-weight:600}
+.nav strong{font-family:var(--display);font-weight:400;font-size:1.1rem}
+.nav a{text-decoration:none;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--harina)}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,9vw,6rem);line-height:1;max-width:11ch;letter-spacing:-.01em}
+.hero p{max-width:34rem;margin:1.5rem 0 2rem;font-size:1.2rem}
+.botones{display:flex;flex-wrap:wrap;gap:.75rem;position:relative;z-index:1}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--harina)}
+.btn.lleno{background:var(--harina);color:var(--tomate-oscuro)}
+.btn.lleno:hover{background:var(--masa)}
+.btn.vacio:hover{background:var(--tomate-oscuro)}
+
+/* Datos prácticos */
+.datos{background:var(--albahaca);color:var(--harina)}
+.datos .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;padding-top:2rem;padding-bottom:2rem}
+.datos h2{font-size:1rem;font-weight:700;margin-bottom:.25rem;color:var(--masa)}
+.datos p,.datos a{font-size:1.15rem;font-weight:600;text-decoration:none}
+.datos a:hover{text-decoration:underline}
+
+/* Secciones */
+section{padding:4rem 0}
+h2.titulo{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin-bottom:1rem;color:var(--tomate-oscuro)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.dos p+p{margin-top:1rem}
+.valoracion{background:var(--masa);padding:1.75rem;border-radius:1.25rem}
+.valoracion .nota{font-family:var(--display);font-size:3rem;line-height:1;color:var(--tomate-oscuro)}
+.valoracion p{margin-top:.5rem}
+.valoracion a{font-weight:700;color:var(--albahaca)}
+
+.carta{background:var(--masa)}
+.carta .caja{background:var(--harina);border:3px dashed var(--tomate);border-radius:1.25rem;padding:2rem;max-width:40rem}
+.carta .caja p+p{margin-top:.75rem}
+/* Para añadir la carta: sustituye la caja anterior por una lista <ul class="lista"> con <li><b>Nombre</b> ingredientes <span>precio</span></li> */
+
+.mapa iframe{width:100%;height:380px;border:0;border-radius:1.25rem;margin-top:1.5rem;background:#eee}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.tabs button{font:inherit;font-weight:700;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--tomate);background:transparent;color:var(--tomate-oscuro);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--tomate);color:var(--harina)}
+.lista{list-style:none;padding:0;max-width:44rem}
+.lista li{display:flex;gap:1rem;justify-content:space-between;padding:.9rem 0;border-bottom:2px dotted var(--tomate)}
+.lista b{display:block}
+.lista small{display:block;font-size:.95rem}
+.lista .precio{font-family:var(--display);color:var(--tomate-oscuro);white-space:nowrap}
+.galeria .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;margin:1.25rem 0}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1rem;display:block}
+[hidden]{display:none!important}
+
+footer{background:var(--tinta);color:var(--masa);padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+footer a{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:520px){.hero::after{width:220px;height:220px;right:-70px;bottom:-80px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <strong>Pizzeria Las Lomas</strong>
+      <span><a href="#carta">Carta</a> &nbsp; <a href="#fotos">Fotos</a> &nbsp; <a href="#donde">Dónde estamos</a></span>
+    </nav>
+    <h1>Pizzas en Las Lomas</h1>
+    <p>Una pizzería de barrio en Cartagena. Ven a comer al local, llama y pasa a recogerla o pregunta por nuestras pizzas del día.</p>
+    <div class="botones">
+      <a class="btn lleno" href="tel:+34968511187">Llamar al 968 51 11 87</a>
+      <a class="btn vacio" href="#donde">Cómo llegar</a>
+    </div>
+  </div>
+</header>
+
+<div class="datos">
+  <div class="wrap">
+    <div><h2>Dirección</h2><p>Calle Guayaquil<br>30394 Cartagena, Murcia</p></div>
+    <div><h2>Horario</h2><p>Todos los días<br>de 19:00 a 23:30</p></div>
+    <div><h2>Teléfono</h2><p><a href="tel:+34968511187">968 51 11 87</a></p></div>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap dos">
+    <div>
+      <h2 class="titulo">Tu pizzería en la zona</h2>
+      <p>Pizzeria Las Lomas está en la calle Guayaquil, en Cartagena. Aquí hacemos pizzas todos los días de la semana, para comerlas en el local o para llevar.</p>
+      <p>Los clientes destacan sobre todo las pizzas, los precios y la atención. Si es tu primera vez, pregúntanos qué pizza elegir.</p>
+    </div>
+    <aside class="valoracion" aria-label="Valoración en Google">
+      <div class="nota">4,3 / 5</div>
+      <p>Valoración media en Google Maps, con 279 reseñas de clientes.</p>
+      <p><a href="https://maps.google.com/?cid=10440850721070879" target="_blank" rel="noopener">Leer las reseñas en Google Maps</a></p>
+    </aside>
+  </div>
+</section>
+
+<section id="carta" class="carta">
+  <div class="wrap">
+    <h2 class="titulo">Nuestra carta</h2>
+    <div id="tabs" class="tabs" role="group" aria-label="Categorías de la carta" hidden></div>
+    <ul id="lista" class="lista" hidden></ul>
+    <div id="sin-carta" class="caja">
+      <p>Estamos preparando la carta online con todas las pizzas y sus precios.</p>
+      <p>Mientras tanto, llámanos al <a href="tel:+34968511187"><b>968 51 11 87</b></a> y te cuenta lo que hay hoy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fotos" class="galeria">
+  <div class="wrap">
+    <h2 class="titulo">El local y las pizzas</h2>
+    <div id="rejilla" class="rejilla" hidden></div>
+    <p>Mira las fotos del local que han subido los clientes: <a href="https://maps.google.com/?cid=10440850721070879" target="_blank" rel="noopener"><b>fotos en Google Maps</b></a></p>
+  </div>
+</section>
+
+<section id="donde" class="mapa">
+  <div class="wrap">
+    <h2 class="titulo">Dónde estamos</h2>
+    <p>Calle Guayaquil, 30394 Cartagena (Murcia). <a href="https://maps.google.com/?cid=10440850721070879" target="_blank" rel="noopener"><b>Abrir en Google Maps</b></a></p>
+    <iframe title="Mapa de Pizzeria Las Lomas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=37.6158952,-1.0211838&z=17&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Pizzeria Las Lomas · Cartagena</span>
+    <span>Tel. <a href="tel:+34968511187">968 51 11 87</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Pizzeria Las Lomas","servesCuisine":"Pizza","telephone":"+34968511187",
+"address":{"@type":"PostalAddress","streetAddress":"Calle Guayaquil","postalCode":"30394","addressLocality":"Cartagena","addressRegion":"Murcia","addressCountry":"ES"},
+"geo":{"@type":"GeoCoordinates","latitude":37.6158952,"longitude":-1.0211838}}
+</script>
+<script>
+/* ===== CONTENIDO EDITABLE =====
+   CARTA: rellena con las pizzas reales. Ejemplo de una línea:
+   {cat:"Pizzas", nombre:"Margarita", info:"Tomate, mozzarella y albahaca", precio:"9,00 €"}
+   FOTOS: guarda las imágenes en una carpeta "fotos" junto a index.html y escribe aquí sus nombres:
+   ["fotos/local.jpg","fotos/pizza1.jpg"] */
+const CARTA = [];
+const FOTOS = [];
+/* ============================== */
+
+(function(){
+  const $ = id => document.getElementById(id);
+  if (CARTA.length){
+    const cats = [...new Set(CARTA.map(p => p.cat))];
+    const tabs = $("tabs"), lista = $("lista");
+    const pintar = cat => {
+      lista.innerHTML = "";
+      CARTA.filter(p => p.cat === cat).forEach(p => {
+        const li = document.createElement("li");
+        const d = document.createElement("div");
+        const b = document.createElement("b"); b.textContent = p.nombre; d.append(b);
+        if (p.info){ const s = document.createElement("small"); s.textContent = p.info; d.append(s); }
+        const pr = document.createElement("span"); pr.className = "precio"; pr.textContent = p.precio || "";
+        li.append(d, pr); lista.append(li);
+      });
+      [...tabs.children].forEach(t => t.setAttribute("aria-pressed", String(t.textContent === cat)));
+    };
+    cats.forEach(c => { const t = document.createElement("button"); t.type = "button"; t.textContent = c; t.onclick = () => pintar(c); tabs.append(t); });
+    tabs.hidden = false; lista.hidden = false; $("sin-carta").hidden = true; pintar(cats[0]);
+  }
+  if (FOTOS.length){
+    const r = $("rejilla");
+    FOTOS.forEach(src => { const i = document.createElement("img"); i.src = src; i.alt = "Pizzeria Las Lomas"; i.loading = "lazy"; r.append(i); });
+    r.hidden = false;
+  }
+})();
+</script>
+
+</body>
+</html>
