@@ -102,7 +102,7 @@ footer a{text-decoration:underline}
   <div class="wrap">
     <div><h2>Dirección</h2><p>Calle Guayaquil<br>30394 Cartagena, Murcia</p></div>
     <div><h2>Horario</h2><p>Todos los días<br>de 19:00 a 23:30</p></div>
-    <div><h2>Teléfono</h2><p><a href="tel:+34968511187">968 51 11 87</a></p></div>
+    <div><h2>Teléfonos</h2><p><a href="tel:+34968511187">968 51 11 87</a><br><a href="tel:+34629664233">629 66 42 33</a></p></div>
   </div>
 </div>
 
@@ -125,6 +125,7 @@ footer a{text-decoration:underline}
   <div class="wrap">
     <h2 class="titulo">Nuestra carta</h2>
     <div id="tabs" class="tabs" role="group" aria-label="Categorías de la carta" hidden></div>
+    <p id="nota" style="max-width:44rem;margin-bottom:.75rem;font-weight:600"></p>
     <ul id="lista" class="lista" hidden></ul>
     <div id="sin-carta" class="caja">
       <p>Estamos preparando la carta online con todas las pizzas y sus precios.</p>
@@ -168,7 +169,81 @@ footer a{text-decoration:underline}
    {cat:"Pizzas", nombre:"Margarita", info:"Tomate, mozzarella y albahaca", precio:"9,00 €"}
    FOTOS: guarda las imágenes en una carpeta "fotos" junto a index.html y escribe aquí sus nombres:
    ["fotos/local.jpg","fotos/pizza1.jpg"] */
-const CARTA = [];
+const P = (n,i,a,b) => ({cat:"Pizzas", nombre:n, info:i, precio:a+" / "+b+" €"});
+const X = (cat,n,i,a,b) => ({cat, nombre:n, info:i, precio: b ? a+" / "+b+" €" : a+" €"});
+const NOTAS = {
+  "Pizzas":"Pizza artesanal. Tamaño pequeña 28 cm / grande 33 cm. Suplemento de nata o huevo: 0,50 €. Suplemento de pizza mitad y mitad: 1,00 €.",
+  "Ensaladas":"Salsa a elegir: rosa, vinagreta o César. Precio pequeña / grande."
+};
+const CARTA = [
+  P("Margarita","Tomate, queso, aceitunas","7,50","8,50"),
+  P("Capri","Tomate, queso, jamón, aceitunas","8,00","9,00"),
+  P("Campesina","Tomate, queso, champiñón, aceitunas","8,00","9,00"),
+  P("Napolitana","Tomate, queso, anchoas, aceitunas","8,00","9,00"),
+  P("Andaluza","Tomate, queso, chorizo, aceitunas","8,00","9,00"),
+  P("Siciliana","Tomate, queso, alcaparras, cebolla, anchoas, aceitunas","8,50","9,50"),
+  P("Oriental","Tomate, queso, salchicha roja, pimientos, aceitunas","8,50","9,50"),
+  P("Danesa","Tomate, queso, salami, pimiento, aceitunas","8,50","9,50"),
+  P("Mozzarella","Tomate, queso, mozzarella, orégano, aceitunas","8,50","9,50"),
+  P("Cabritilla","Tomate, queso de cabra, orégano, aceitunas","8,50","9,50"),
+  P("Primavera","Tomate, atún, cebolla, pimiento, queso, aceitunas","8,50","9,50"),
+  P("Formagio","Tomate, gorgonzola, mascarpone, orégano, aceitunas","8,50","9,50"),
+  P("Romana","Tomate, queso, jamón, champiñón, bacón, aceitunas","8,50","9,50"),
+  P("Roquefort","Tomate, queso, roquefort, aceitunas","8,50","9,50"),
+  P("4 Quesos","Tomate, mozzarella, roquefort, emmental, aceitunas","8,50","9,50"),
+  P("Sol de Medianoche","Tomate, salmón, ajo, perejil, nata, queso, aceitunas","8,50","10,00"),
+  P("Especial del Chef","Tomate, queso, jamón, chorizo, mozzarella, aceitunas","8,50","9,50"),
+  P("Boloñesa","Tomate, queso, carne, cebolla, aceitunas","8,50","9,50"),
+  P("Lambada","Tomate, queso, jamón, piña, aceitunas","8,50","9,50"),
+  P("Vegetariana","Tomate, queso, berenjena, ajo, perejil, aceitunas","8,50","9,50"),
+  P("Mediterránea","Tomate, queso, cocktail de frutos del mar, aceitunas","8,50","9,50"),
+  P("Napoleón","Tomate, queso, espinacas, huevo o nata","8,50","9,50"),
+  P("La Loma","Tomate, queso, morcilla, jamón, aceitunas","8,50","9,50"),
+  P("Montana","Tomate, queso, jamón, sobrasada, aceitunas","8,50","9,50"),
+  P("Carbonara","Nata, queso, jamón, champiñón, bacón, aceitunas","8,50","9,50"),
+  P("Barbacoa","Salsa barbacoa, carne, bacón, jamón, aceitunas","8,50","9,50"),
+  P("Calzone","Pizza cerrada, tomate, queso parmesano, carne, cebolla","8,50","9,50"),
+  P("Cristiano","Tomate, jamón serrano, queso de cabra, queso, aceitunas","8,50","10,00"),
+  P("A la Diavola","Tomate, peperoni, mozzarella, picante, orégano, aceitunas","8,50","9,50"),
+  P("La Francaise","Tomate, mozzarella, salchicha, bacón, cebolla, aceitunas","8,50","9,50"),
+  P("Al gusto","Elige tus ingredientes","9,50","10,50"),
+  P("Chocolate","Pizza dulce de chocolate","7,50","8,50"),
+
+  X("Ensaladas","Ensalada París","Lechuga, jamón, queso","4,50","6,50"),
+  X("Ensaladas","Ensalada del Chef","Lechuga, atún, piña, maíz, espárragos","5,50","7,50"),
+  X("Ensaladas","Ensalada César","Lechuga, tomate cherry, parmesano, huevo, bacón y picatostes","5,50","7,50"),
+
+  X("Entrantes y pastas","Tabla de patés ibéricos","","5,50"),
+  X("Entrantes y pastas","Queso provolone con tomate","","5,50"),
+  X("Entrantes y pastas","Queso provolone con tomate y jamón York","","5,90"),
+  X("Entrantes y pastas","Pan de ajo","","7,00"),
+  X("Entrantes y pastas","Lasaña","","5,90"),
+  X("Entrantes y pastas","Canelones","","6,90"),
+  X("Entrantes y pastas","Espagueti boloñesa","","6,90"),
+  X("Entrantes y pastas","Espagueti carbonara","","6,90"),
+
+  X("Bebidas","Refrescos","","1,50"),
+  X("Bebidas","Botella de agua","","2,00"),
+  X("Bebidas","Botellín de agua 50 cl","","1,00"),
+  X("Bebidas","Tercio Águila","","2,00"),
+  X("Bebidas","Tercio Mahou","","2,00"),
+  X("Bebidas","Tercio Heineken","","2,00"),
+  X("Bebidas","Tercio Heineken 0,0","","2,00"),
+  X("Bebidas","Quinto Águila","","1,00"),
+  X("Bebidas","Litro de cerveza","","3,00"),
+  X("Bebidas","Botella 2 L Coca-Cola / Fanta","","3,00"),
+  X("Bebidas","Lambrusco","","5,00"),
+  X("Bebidas","Vino Chianti (italiano)","","9,00"),
+  X("Bebidas","Vino Coto","","12,00"),
+  X("Bebidas","Vino Rioja","","9,00"),
+  X("Bebidas","Vino tinto 50 cl","","4,50"),
+  X("Bebidas","Copa de vino","","2,20"),
+
+  X("Postres","Crepe de azúcar","","2,50"),
+  X("Postres","Crepe de chocolate","","2,90"),
+  X("Postres","Tarta de chocolate","","2,90"),
+  X("Postres","Flan de huevo","","2,90")
+];
 const FOTOS = [];
 /* ============================== */
 
@@ -179,6 +254,7 @@ const FOTOS = [];
     const tabs = $("tabs"), lista = $("lista");
     const pintar = cat => {
       lista.innerHTML = "";
+      $("nota").textContent = NOTAS[cat] || "";
       CARTA.filter(p => p.cat === cat).forEach(p => {
         const li = document.createElement("li");
         const d = document.createElement("div");
